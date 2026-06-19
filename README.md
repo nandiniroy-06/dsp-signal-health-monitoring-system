@@ -1,0 +1,104 @@
+# ​DSP-Based Signal Health Monitoring System
+
+## 1. Project Overview
+​The **DSP-Based Signal Health Monitoring System** is a modular Digital Signal Processing (DSP) pipeline engineered for signal noise reduction, feature extraction, and anomaly detection. The current implementation focuses on establishing a rigorous algorithmic foundation by validating DSP techniques in MATLAB using simulated signals. This validated framework serves as the critical first step before porting algorithms to embedded hardware for real-time sensor monitoring.
+## ​2. Problem Statement
+​Real-world sensor signals are frequently corrupted by environmental and systemic noise, making it highly challenging to extract meaningful information and identify abnormal system behavior. Without a robust filtering and monitoring pipeline, raw data cannot be reliably used for predictive maintenance or system diagnostics.
+## ​3. Objectives
+​This project aims to develop a comprehensive DSP framework capable of:
+* ​Improving signal quality and clarity through targeted filtering techniques.
+* ​Quantifying filter performance precisely using Signal-to-Noise Ratio (SNR) metrics.
+* Extracting meaningful statistical and time-domain signal features.
+* Detecting anomalous or faulty conditions based on established baselines.
+* ​Establishing a validated software baseline for eventual real-time deployment on embedded hardware.
+## 4. Key Features
+​The following features are fully implemented and validated in the current MATLAB-based pipeline:
+***​Mathematical Signal Generation:*** Controlled synthesis of baseline signals in MATLAB.
+
+***​Noise & Anomaly Injection:*** Deliberate introduction of Gaussian noise and fault components for robustness testing.
+
+***​Filter Design & Implementation:*** Design and application of both Finite Impulse Response (FIR) and Infinite Impulse Response (IIR) filters.
+
+***​Delay Compensation:*** Algorithmic alignment of filtered signals for accurate SNR evaluation.
+
+***​Signal Visualization:*** Time-domain plotting and Frequency-domain analysis utilizing the Fast Fourier Transform (FFT).
+
+***​SNR Evaluation:*** Automated calculation of Signal-to-Noise Ratio before and after filtering.
+
+***​Statistical Feature Extraction:*** Computation of RMS, Peak value, Mean, and Variance.
+
+***​Fault Detection:*** Implementation of threshold-based anomaly detection logic.
+
+​***Data Export:*** Automated export of computed FIR filter coefficients to CSV format for future embedded integration.
+
+​***Dashboard Visualization:*** Comprehensive MATLAB tiled layout dashboard for immediate visual feedback.
+
+***​Architecture Modeling:*** Simulink block diagram representing the overarching DSP workflow.
+## ​5. System Workflow
+​The current MATLAB implementation follows a strict, sequential pipeline:
+​Signal Generation → Noise Addition → FIR/IIR Filtering → FFT Analysis → SNR Evaluation → Feature Extraction → Fault Detection → Dashboard Visualization
+## ​6. Simulink Architecture
+​The provided Simulink model (.slx) and block diagrams represent the planned deployment architecture and workflow for future hardware integration. It maps out the transition from software simulation to physical system logic:
+​Sensor/Input Signal → ADC → Filtering → FFT → Feature Extraction → Fault Detection → Dashboard/Communication Interface
+## ​7. Data Source
+​Currently, this project utilizes mathematically generated signals with mathematically controlled noise and injected faults.
+
+**​Why Simulation-Based Validation?** In DSP development, validating algorithms against synthetic data is an essential first step. It provides a controlled, deterministic environment where the exact characteristics of the "true" signal, the noise floor, and the fault mechanics are known. This allows for precise calibration of filter coefficients and detection thresholds without the unpredictable variables of physical sensors, ensuring the mathematical core of the system is fundamentally sound before introducing real-world hardware complexities.
+## ​8. Repository Structure
+dsp-signal-health-monitoring-system/
+├── MATLAB_Code/
+├── Simulink/
+├── Embedded_Implementation/
+├── Results/
+├── Filter_Coefficients/
+├── Documentation/
+└── README.md
+
+## 9. Folder Descriptions
+## 9. Folder Descriptions
+* **`MATLAB_Code/`:** Contains the main MATLAB scripts that generate signals, apply filters, extract features, and execute the complete DSP pipeline.
+* **`Simulink/`:** Houses the `.slx` model and structural diagrams representing the planned system architecture.
+* **`Embedded_Implementation/`:** Stores the pseudocode, architecture diagrams, and deployment plans for the future transition to microcontrollers.
+* **`Results/`:** Contains exported visualizations, including MATLAB dashboard screenshots, FFT frequency comparisons, and fault detection logs.
+* **`Filter_Coefficients/`:** Destination for the CSV files containing exported FIR/IIR coefficients generated by the MATLAB script, formatted for C-array integration.
+* **`Documentation/`:** Includes the detailed project report and any supporting mathematical or system documentation.
+
+## 10. Implementation Details
+The core logic resides in the MATLAB scripts, utilizing the Signal Processing Toolbox. The script mathematically synthesizes a clean signal, applies artificial degradation (Gaussian noise and specific frequency spikes to simulate faults), and routes it through custom FIR/IIR filters. The pipeline utilizes FFT to analyze the frequency spectrum, ensuring targeted noise frequencies are successfully attenuated. Delay compensation is applied to synchronize the raw and filtered signals, allowing for an accurate, point-by-point comparative analysis.
+
+## 11. Performance Metrics
+To quantify signal health and algorithmic effectiveness, the system evaluates the following metrics:
+* **Signal-to-Noise Ratio (SNR):** Measures the ratio of desired signal power to background noise power. This is the primary metric used to validate the efficacy of the FIR/IIR filters.
+* **Root Mean Square (RMS):** Quantifies the overall energy or power of the signal, providing a reliable baseline for steady-state monitoring.
+* **Peak Value:** Captures the maximum absolute amplitude of the signal, which is critical for identifying sudden, transient spikes that often indicate mechanical or electrical faults.
+* **Mean:** Calculates the average value of the signal over time, useful for detecting unwanted DC offsets or sensor drift.
+* **Variance:** Measures how far the signal fluctuations spread out from the mean value, indicating the overall volatility and stability of the system.
+
+## 12. Results
+The outputs stored in the `Results/` directory demonstrate the successful execution of the pipeline. The MATLAB dashboard visualizes the heavily degraded raw signal alongside the cleanly recovered output. FFT plots clearly show the targeted reduction of specific noise frequencies, while the fault detection logs successfully flag the simulated anomalies based on the calculated statistical thresholds.
+
+## 13. Tools and Technologies Used
+* MATLAB
+* Simulink
+* Signal Processing Toolbox
+
+## 14. Future Scope
+The development roadmap focuses on transitioning from software validation to edge deployment. The strict sequence for future iterations is:
+
+`MATLAB Simulation → Embedded C Implementation → Real-Time Sensor Integration → TinyML Deployment`
+
+1. **Real-Time Sensor Integration:** Interfacing with physical hardware (microphones, accelerometers, vibration sensors, or current sensors) to capture real-world data.
+2. **Embedded C Porting:** Translating the validated MATLAB algorithms into standard Embedded C for deployment on ESP32 or STM32 microcontroller platforms.
+3. **Hardware Implementation:** Executing the filtering, feature extraction, and fault detection pipeline natively in real-time on the embedded hardware.
+4. **Optimization:** Leveraging CMSIS-DSP libraries to accelerate signal processing tasks on ARM Cortex-M architecture.
+5. **TinyML Integration:** Training and deploying lightweight anomaly detection models directly on-device to replace rigid threshold-based logic.
+
+## 15. How to Run the Project
+1. Clone this repository to your local machine.
+2. Ensure you have MATLAB installed, along with the Signal Processing Toolbox.
+3. Navigate to the `MATLAB_Code/` directory within MATLAB.
+4. Open and run the main script file to execute the pipeline.
+5. View the generated figures in the tiled dashboard and check the `Filter_Coefficients/` folder for the exported CSV data.
+
+## 16. Contributing
+Contributions, issues, and feature requests are welcome. Feel free to check the issues page if you want to contribute to the future scope of embedded porting and real-time integration.

@@ -55,7 +55,6 @@ dsp-signal-health-monitoring-system/
 └── README.md
 
 ## 9. Folder Descriptions
-## 9. Folder Descriptions
 * **`MATLAB_Code/`:** Contains the main MATLAB scripts that generate signals, apply filters, extract features, and execute the complete DSP pipeline.
 * **`Simulink/`:** Houses the `.slx` model and structural diagrams representing the planned system architecture.
 * **`Embedded_Implementation/`:** Stores the pseudocode, architecture diagrams, and deployment plans for the future transition to microcontrollers.
